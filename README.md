@@ -1,7 +1,18 @@
-# NARA v2 — Tablet Web Reader
+# NARA — Tablet reading comfort update
 
-Website statis, bukan PWA. Jalankan `python -m http.server 8000` dari folder ini. Buka http://localhost:8000. Untuk tablet pada Wi-Fi yang sama, buka http://IP-LAPTOP:8000 (izinkan firewall jaringan privat). Untuk hosting, unggah seluruh isi folder ke GitHub Pages dan gunakan HTTPS. Jangan membuka port router untuk pengujian lokal.
+This update builds on the existing NARA reader and keeps its PDF, EPUB, and TXT import flow, IndexedDB library, bookmarks, reading progress, and text narration.
 
-Impor PDF/EPUB/TXT. PDF dan EPUB menggunakan CDN versi tetap dan membutuhkan internet saat impor. Koleksi teks dan progres bagian tersimpan di IndexedDB per browser. Sampul berupa inisial, bukan gambar asli. Mode dua kolom adalah aliran teks, bukan pagination buku asli. Klik kalimat untuk memulai narasi dari sana. Pilih bahasa dan suara lokal/jaringan yang tersedia. Suara jaringan dapat mengirim teks ke penyedia suara perangkat. Tidak ada API key atau layanan neural independen. Kualitas, jeda, pause dan playback layar terkunci bergantung browser. Tidak ada OCR, DRM, sinkronisasi cloud atau service worker. Jangan menghapus data situs jika ingin mempertahankan koleksi.
+## Reading updates
 
-Uji di Safari iPad dan Chrome Android: impor setiap format, refresh, navigasi, bookmark, suara ID/EN, pause/resume, timer, orientasi, tema, fokus dan audio. Belum diuji pada perangkat fisik.
+- Reading-first layout with serif book typography and paragraph spacing.
+- Adjustable font size, typeface, line spacing, and reading margins.
+- Light, sepia, and dark themes; focus mode; and optional two-column landscape reading.
+- Audio settings and playback controls are tucked behind the Audio button. Sentence highlighting remains tied to speech playback.
+- Imported PDFs can be reopened in their original layout in the browser PDF viewer. Text reading and narration remain available through Reading Mode; starting narration switches back to that mode.
+- EPUB import now keeps paragraph and heading breaks. TXT import retains blank-line paragraph breaks.
+
+## Use
+
+Replace the existing `index.html`, `style.css`, and `app.js` in the NARA site with these files, preserving the repository's other files. The app is still a static website. PDF/EPUB imports use pinned CDN packages and need internet access. Book files stay in the browser's IndexedDB. PDF original-layout display depends on built-in PDF support in the browser.
+
+JavaScript module syntax and the page's referenced element IDs were checked. Physical Android tablet and iPad testing was not performed.
