@@ -1,18 +1,8 @@
-# NARA — Tablet reading comfort update
+# NARA • Versi uji baca sambil dengar
 
-This update builds on the existing NARA reader, using ReadEra as a reference for quick reading settings and easy access to reading position and bookmarks. It keeps NARA's PDF, EPUB, and TXT import flow, IndexedDB library, bookmarks, progress, and text narration.
+1. Sajikan folder ini melalui HTTP/HTTPS (contoh: GitHub Pages, atau jalankan `python -m http.server 8080` lalu buka `http://localhost:8080`). Jangan membuka `index.html` langsung dari file manager.
+2. Buka **Koleksi → Impor ebook** dan pilih PDF berisi teks. Contoh dua halaman tersedia dalam ZIP ini.
+3. Tekan **Bacakan** untuk memulai dari kalimat pertama halaman saat ini. Ketuk teks PDF untuk mencoba memulai dari kalimat itu. **Ikuti bacaan** menjaga sorotan tetap terlihat. **Jeda → Lanjutkan** mengulang kalimat yang sedang dibacakan saat dijeda. Narasi berlanjut lintas halaman sampai akhir PDF atau sampai dijeda/dihentikan. Saat browser menandai halaman tersembunyi (misalnya layar terkunci atau pindah tab), narasi dijeda dan tidak mulai lagi otomatis. Tekan **Lanjutkan** setelah kembali. **Berhenti** mengakhiri sesi; tombol **Bacakan** memulai dari awal halaman saat ini.
+4. Gunakan **Suara** untuk mengganti bahasa, suara yang disediakan perangkat, dan kecepatan. Gunakan **Aa → Teks nyaman** untuk tampilan yang menyesuaikan lebar layar.
 
-## Reading updates
-
-- Reading-first layout with serif book typography and preserved paragraph breaks.
-- An Aa reading-settings drawer for font size, typeface, line spacing, margins, themes, and landscape columns.
-- A bottom reading-position slider alongside previous/next controls and bookmarks.
-- Focus mode and light, sepia, and dark themes.
-- Audio controls open only when requested. Sentence highlighting follows playback and clears when paused or stopped.
-- Imported PDFs can be shown in original layout in the browser. Starting narration returns to the text view.
-
-## Use
-
-Replace only `index.html`, `style.css`, and `app.js` in the existing NARA site; keep other repository files. This remains a static website. PDF/EPUB imports use pinned CDN packages and require internet access. Books stay in browser IndexedDB. Original PDF display depends on the browser's PDF support.
-
-JavaScript syntax, page element references, and paragraph chunking were checked. Physical Android tablet and iPad testing was not performed.
+PDF disimpan di browser. PDF.js dimuat dari CDN. Suara di perangkat digunakan secara bawaan; opsi suara jaringan memerlukan izin karena mesin suara dapat menerima teks. Kualitas suara bergantung pada browser dan suara yang terpasang. PDF hasil pindai bisa ditampilkan tetapi tidak dibacakan tanpa OCR. Urutan bacaan dan sorotan dokumen kompleks, terutama PDF multikolom, bisa tidak akurat.
