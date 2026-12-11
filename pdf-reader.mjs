@@ -1,7 +1,7 @@
 let importPdf;
 export async function openPdf(source){
-  const pdf=await (importPdf??=import('./vendor/pdf.min.mjs').catch(e=>{importPdf=null;throw e}));
-  pdf.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdf.worker.min.mjs',import.meta.url).href;
+  const pdf=await (importPdf??=import('./pdf.min.mjs').catch(e=>{importPdf=null;throw e}));
+  pdf.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.min.mjs',import.meta.url).href;
   return pdf.getDocument({data:new Uint8Array(source instanceof ArrayBuffer?source.slice(0):source),isEvalSupported:false}).promise;
 }
 // Visual line endings never stop narration. Keep source offsets for PDF highlight.

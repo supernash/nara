@@ -1,5 +1,5 @@
 import {parsePronunciation, normalizeSpoken} from "./pronunciation.mjs?v=10";
-import {openPdf,pdfText,splitSentences,pdfBoxes} from "./pdf-reader.mjs?v=10";
+import {openPdf,pdfText,splitSentences,pdfBoxes} from "./pdf-reader.mjs?v=10.1";
 const $=id=>document.getElementById(id);let book=null,index=0,token=0,playing=false,activeSentence=-1,timer=null,voices=[], pdfTask=null, pdfId=null, pdfPage=null, pdfRender=null, pendingAudioPage=null, previewing=false, viewStamp=0, segments=[], paused=false;const synth=window.speechSynthesis;
 const cachedBooks=new Map();
 const libraryDb=new Promise(resolve=>{
@@ -152,7 +152,7 @@ function requestClip(text){
   const voiceId=piperVoice();
   if(warmedClip?.text===text&&warmedClip.voiceId===voiceId)return warmedClip.promise;
   if(!worker){
-    worker=new Worker(new URL('./piper-worker.mjs?v=10',import.meta.url),{type:'module'});
+    worker=new Worker(new URL('./piper-worker.mjs?v=10.1',import.meta.url),{type:'module'});
     worker.onmessage=({data})=>{
       if(data.progress!==undefined){
         if(piperMode()&&(playing||previewing))$('voiceStatus').textContent='Mengunduh model suara: '+data.progress+'%';

@@ -1,7 +1,7 @@
-import {TtsSession} from './vendor/piper/piper-tts-web.js';
+import {TtsSession} from './piper-tts-web.js';
 let session, activeVoice;
 let tasks=Promise.resolve();
-const assets=new URL('./vendor/piper/',import.meta.url);
+const assets=new URL('./',import.meta.url);
 self.onmessage=({data:{id,text,voiceId}})=>{
   tasks=tasks.then(async()=>{
     try{
